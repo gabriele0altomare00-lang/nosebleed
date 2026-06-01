@@ -1,0 +1,1261 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Progetto di analisi e creazione dei requisiti su Nosebleed">
+      
+      
+        <meta name="author" content="Gruppo -->  Luigi Sciolan, Gabriele Altamura, Gabriele Carlucci, Domenico Calabrese">
+      
+      
+      
+        <link rel="prev" href="../oggetti_inventario/">
+      
+      
+        <link rel="next" href="../mermaid/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Requisiti - Nosebleed - Analisi</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Creepster:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Creepster";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/Nerds.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#analisi-avanzata-dei-requisiti-nosebleed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Nosebleed - Analisi" class="md-header__button md-logo" aria-label="Nosebleed - Analisi" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Nosebleed - Analisi
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Requisiti
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Nosebleed - Analisi" class="md-nav__button md-logo" aria-label="Nosebleed - Analisi" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Nosebleed - Analisi
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gioco/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gioco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../oggetti_inventario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inventario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisiti
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisiti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gestione-del-degradamento-biologico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestione del Degradamento Biologico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gestione del Degradamento Biologico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisito-utente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito utente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elicitazione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisiti-di-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti di sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#micro-gestione-dellinventario-e-progressione-dello-zaino" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Micro-gestione dell'Inventario e Progressione dello Zaino
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Micro-gestione dell&#39;Inventario e Progressione dello Zaino">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisito-utente_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito utente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elicitazione_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisiti-di-sistema_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti di sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisito-non-funzionale-feedback-diegetico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito Non Funzionale (Feedback Diegetico)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sistema-di-progressione-e-gatekeeping-tramite-keycard-unica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sistema di Progressione e Gatekeeping tramite Keycard Unica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sistema di Progressione e Gatekeeping tramite Keycard Unica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisito-utente_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito utente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elicitazione_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisiti-di-sistema_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti di sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sistema-investigativo-forense-struttura-hub-and-spoke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sistema Investigativo Forense (Struttura Hub-and-Spoke)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sistema Investigativo Forense (Struttura Hub-and-Spoke)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisito-utente_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito utente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elicitazione_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisiti-di-sistema_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti di sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estetica-sensoriale-degenerativa-effetti-weirdcore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estetica Sensoriale Degenerativa (Effetti Weirdcore)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estetica Sensoriale Degenerativa (Effetti Weirdcore)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisito-utente_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito utente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elicitazione_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisiti-di-sistema_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti di sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mermaid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrammi di Flusso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagrammi_sequenza/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrammi di Sequenza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gestione-del-degradamento-biologico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestione del Degradamento Biologico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gestione del Degradamento Biologico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisito-utente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito utente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elicitazione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisiti-di-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti di sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#micro-gestione-dellinventario-e-progressione-dello-zaino" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Micro-gestione dell'Inventario e Progressione dello Zaino
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Micro-gestione dell&#39;Inventario e Progressione dello Zaino">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisito-utente_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito utente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elicitazione_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisiti-di-sistema_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti di sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisito-non-funzionale-feedback-diegetico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito Non Funzionale (Feedback Diegetico)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sistema-di-progressione-e-gatekeeping-tramite-keycard-unica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sistema di Progressione e Gatekeeping tramite Keycard Unica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sistema di Progressione e Gatekeeping tramite Keycard Unica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisito-utente_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito utente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elicitazione_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisiti-di-sistema_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti di sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sistema-investigativo-forense-struttura-hub-and-spoke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sistema Investigativo Forense (Struttura Hub-and-Spoke)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sistema Investigativo Forense (Struttura Hub-and-Spoke)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisito-utente_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito utente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elicitazione_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisiti-di-sistema_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti di sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estetica-sensoriale-degenerativa-effetti-weirdcore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estetica Sensoriale Degenerativa (Effetti Weirdcore)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estetica Sensoriale Degenerativa (Effetti Weirdcore)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisito-utente_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisito utente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elicitazione_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisiti-di-sistema_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti di sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="analisi-avanzata-dei-requisiti-nosebleed">Analisi Avanzata dei Requisiti – Nosebleed</h1>
+<p>Questa sezione presenta la specifica dei requisiti per <strong>Nosebleed</strong> (survival horror tattico, estetica splatter-cartoonish/Weirdcore). I testi distinguono tra <strong>Requisiti Utente</strong> (esperienza del giocatore) e <strong>Requisiti di Sistema</strong> (specifiche tecniche per il team di sviluppo).</p>
+<hr />
+<h2 id="gestione-del-degradamento-biologico">Gestione del Degradamento Biologico</h2>
+<h3 id="requisito-utente">Requisito utente</h3>
+<p>Come giocatore, voglio che il sanguinamento dal naso funga da indicatore diegetico visivo e sonoro del mio livello di infezione e panico, alterando la mia percezione sensoriale e l'ambiente fino al collasso, eliminando la necessità di una HUD classica.</p>
+<h3 id="tipo">Tipo</h3>
+<p>Funzionale / Regola di Dominio</p>
+<h3 id="elicitazione">Elicitazione</h3>
+<ul>
+<li>Rimozione completa dell'interfaccia grafica (HUD) per massimizzare l'immersione.</li>
+<li>Core-concept focalizzato sull'horror psicologico e sensoriale.</li>
+</ul>
+<h3 id="requisiti-di-sistema">Requisiti di sistema</h3>
+<ul>
+<li><strong>Parametro Core:</strong> Monitoraggio continuo di una variabile float <code>Infezione_Panico</code> (range <code>0.0 - 100.0</code>).</li>
+<li><strong>Rateo di Incremento:</strong> Influenzato dalla prossimità a contaminanti e dalla velocità di movimento (moltiplicatore basato sullo sforzo fisico).</li>
+<li><strong>Soglie Sensoriali (Update Loop):</strong><ul>
+<li><strong>Soglia Lieve (&gt;30%):</strong> Attivazione shader <em>motion blur</em> e oscillazione procedurale della telecamera (battito cardiaco).</li>
+<li><strong>Soglia Media (&gt;60%):</strong> Attivazione filtri audio passa-basso (<em>low-pass filter</em>) e distorsione frequenze ambientali.</li>
+<li><strong>Soglia Critica (&gt;85%):</strong> Istanziazione visiva dell'Entità Weirdcore nel campo visivo e filtri di post-processing distorsivi (spazi liminali).</li>
+</ul>
+</li>
+<li><strong>Moltiplicatore Nemico:</strong> Presenza dell'Entità Weirdcore nel cono visivo = moltiplicatore passivo <code>1.5x</code> al rateo di incremento.</li>
+<li><strong>Condizione di Morte:</strong> Se il parametro raggiunge <code>100.0</code> prima di consumare l'oggetto "Medicina", interruzione del loop e invocazione di <code>GameOver()</code>.</li>
+</ul>
+<hr />
+<h2 id="micro-gestione-dellinventario-e-progressione-dello-zaino">Micro-gestione dell'Inventario e Progressione dello Zaino</h2>
+<h3 id="requisito-utente_1">Requisito utente</h3>
+<p>Come giocatore, voglio gestire le risorse tramite uno spazio limitato che mi costringa a scegliere tra sopravvivenza ed elementi di indagine, potendo espandere la borsa solo in un momento avanzato della storia per riflettere la mia preparazione.</p>
+<h3 id="tipo_1">Tipo</h3>
+<p>Funzionale / Meccanica di Gameplay</p>
+<h3 id="elicitazione_1">Elicitazione</h3>
+<ul>
+<li>Bilanciamento del gameplay Survival Horror classico (limitazione delle risorse).</li>
+<li>Ottimizzazione del decision-making rimuovendo vincoli fissi di oggetti per stanza.</li>
+</ul>
+<h3 id="requisiti-di-sistema_1">Requisiti di sistema</h3>
+<ul>
+<li><strong>Inizializzazione:</strong> Inventario configurato come array rigido di <strong>3 slot</strong> totali.</li>
+<li><strong>Stato Item Zaino:</strong> Nel database del Supermercato, l'oggetto Zaino ha inizialmente il flag <code>Purchaseable = False</code>. Diventa <code>True</code> solo al trigger di <code>Flag_Progressione_Sbloccato</code>.</li>
+<li><strong>Routine di Espansione:</strong> All'acquisto dello Zaino, il sistema deve:<ol>
+<li>Occupare permanentemente <strong>1 slot</strong> dell'array corrente (l'item Zaino stesso con flag <code>IsDroppable = False</code>).</li>
+<li>Invocare la funzione <code>ExpandInventory(2)</code>.</li>
+<li>Risultato finale: <strong>5 slot totali</strong>, di cui <strong>4 effettivamente utilizzabili</strong>.</li>
+</ol>
+</li>
+<li><strong>Vincoli di Occupazione:</strong> Ogni oggetto (Torcia, Medicina, Valuta, Tuta, Keycard, Indizi) occupa esattamente <strong>1 slot</strong>. Blocco della raccolta se <code>Slot_Occupati == Capacità_Massima</code>.</li>
+</ul>
+<h3 id="requisito-non-funzionale-feedback-diegetico">Requisito Non Funzionale (Feedback Diegetico)</h3>
+<ul>
+<li>Al tentativo di raccolta con inventario pieno: nessuna stringa di testo HUD, bensì attivazione dell'animazione di "rifiuto" (scuotimento testa) ed effetto audio "zaino pesante".</li>
+</ul>
+<hr />
+<h2 id="sistema-di-progressione-e-gatekeeping-tramite-keycard-unica">Sistema di Progressione e Gatekeeping tramite Keycard Unica</h2>
+<h3 id="requisito-utente_2">Requisito utente</h3>
+<p>Come giocatore, voglio utilizzare un'unica tessera magnetica che si aggiorna e cambia colore nel corso del gioco per sbloccare nuove aree, evitando di sovraccaricare il mio inventario limitato con chiavi multiple.</p>
+<h3 id="tipo_2">Tipo</h3>
+<p>Funzionale / Regola di Dominio</p>
+<h3 id="elicitazione_2">Elicitazione</h3>
+<ul>
+<li>Struttura di sblocco ambientale per la navigazione della mappa ad <em>Hub-and-Spoke</em>.</li>
+<li>Ottimizzazione degli spazi inventario in combinazione con i limiti rigidi del Requisito 2.</li>
+</ul>
+<h3 id="requisiti-di-sistema_2">Requisiti di sistema</h3>
+<ul>
+<li><strong>Allocazione:</strong> Riserva di uno slot dedicato (o priorità logica) per l'oggetto unico <code>Keycard</code>.</li>
+<li><strong>Macchina a Stati Finiti (FSM):</strong> Stato gestito tramite un intero progressivo <code>int Authorization_Level</code> mappato sui colori:<ul>
+<li><code>0</code>: Verde (Base) | <code>1</code>: Arancione (Intermedio) | <code>2</code>: Rossa (Avanzato) | <code>3</code>: Blu (Presidenziale) | <code>4</code>: Nera_Ultra (NG+).</li>
+</ul>
+</li>
+<li><strong>Routine di Aggiornamento:</strong> L'interazione con le stazioni di hacking avvia un timer di 5.0 secondi. Durante il caricamento, emissione di un segnale acustico che incrementa il raggio di rilevamento dei nemici. Al termine, <code>Authorization_Level</code> aumenta di 1.</li>
+<li><strong>Validazione Accessi:</strong> Al trigger di prossimità delle porte di sicurezza:<ul>
+<li>Se <code>Player_Authorization_Level &gt;= Door_Required_Level</code> -&gt; Transizione stato porta a <code>Open</code>.</li>
+<li>Se <code>Player_Authorization_Level &lt; Door_Required_Level</code> -&gt; Riproduzione audio di errore (Bip rosso) e incremento punitivo al parametro <code>Infezione_Panico</code>.</li>
+</ul>
+</li>
+<li><strong>Vincolo New Game Plus:</strong> Blocco software del livello <code>4</code> (Nera_Ultra) a meno che il flag globale <code>Good_Ending_Clear</code> non sia impostato su <code>True</code>.</li>
+</ul>
+<hr />
+<h2 id="sistema-investigativo-forense-struttura-hub-and-spoke">Sistema Investigativo Forense (Struttura Hub-and-Spoke)</h2>
+<h3 id="requisito-utente_3">Requisito utente</h3>
+<p>Come giocatore, voglio esplorare le ali distaccate e pericolose della mappa (Spokes) per raccogliere indizi e campioni biologici contaminati, per poi riportarli e analizzarli nel terminale sicuro dell'Hub centrale al fine di sbloccare i progressi della storia e nuovi oggetti.</p>
+<h3 id="tipo_3">Tipo</h3>
+<p>Funzionale</p>
+<h3 id="elicitazione_3">Elicitazione</h3>
+<ul>
+<li>Strutturazione del loop d'indagine horror basato su corse di ricognizione e ritorno alla base.</li>
+<li>Interazione guidata dall'interfaccia diegetica del terminale PC nell'unica safe-room.</li>
+</ul>
+<h3 id="requisiti-di-sistema_3">Requisiti di sistema</h3>
+<ul>
+<li><strong>Logica di Raccolta:</strong> Gli indizi sono item fisici denominati <code>Indizio_Contaminato</code>. Ciascun pezzo occupa <strong>1 slot inventario</strong> (limiti del Requisito 2).</li>
+<li><strong>Scaricamento Dati:</strong> All'interazione con il PC dell'Hub: scansione inventario, rimozione degli oggetti <code>Indizio_Contaminato</code> e invocazione della routine <code>Analyze_Evidence()</code>.</li>
+<li><strong>Malus Psicologico Sensoriale:</strong> L'esecuzione di <code>Analyze_Evidence()</code> riproduce un video distorto a scatti (estetica Weirdcore) e applica un incremento istantaneo di <code>+15.0</code> al parametro <code>Infezione_Panico</code>.</li>
+<li><strong>Aggiornamento Registro e Flag:</strong> Incremento del contatore <code>int Analyzed_Evidence_Count</code>. Alla soglia critica per capitolo (es. 3 indizi), attivazione del flag globale <code>Flag_Progressione_Sbloccato = True</code>.</li>
+<li><strong>Rilascio Contenuti:</strong> Il cambio di stato del flag aggiorna il database del vendor del Supermercato (Zaino acquistabile) e abilita i terminali di upgrade delle Keycard (Requisito 3).</li>
+</ul>
+<hr />
+<h2 id="estetica-sensoriale-degenerativa-effetti-weirdcore">Estetica Sensoriale Degenerativa (Effetti Weirdcore)</h2>
+<h3 id="requisito-utente_4">Requisito utente</h3>
+<p>Come giocatore, voglio che l'ambiente di gioco e l'audio si distorcano in modo surreale all'aumentare del mio livello di infezione e panico, riflettendo lo smarrimento psicologico del protagonista in modo immersivo e senza avvisi testuali.</p>
+<h3 id="tipo_4">Tipo</h3>
+<p>Non Funzionale / Qualità dell'Esperienza</p>
+<h3 id="elicitazione_4">Elicitazione</h3>
+<ul>
+<li>Sviluppo artistico basato sulla corrente Weirdcore e sul concetto di <em>Uncanny Valley</em>.</li>
+<li>Ottimizzazione della resa tramite la manipolazione procedurale degli asset esistenti.</li>
+</ul>
+<h3 id="requisiti-di-sistema_4">Requisiti di sistema</h3>
+<ul>
+<li><strong>Interpolazione delle Textures (Lerp):</strong> Applicazione di un layer di interpolazione lineare continuo tra textures standard (cartoon) e textures fotorealistiche degradate (disturbi analogici). Il fattore $t$ è mappato sul valore di <code>Infezione_Panico</code> (<code>0.0 - 100.0</code>).</li>
+<li><strong>Manipolazione della Geometria (Spazi Liminali):</strong> Con <code>Infezione_Panico &gt; 75.0</code>, intercettazione dei dati di <em>Occlusion Culling</em>. Quando una stanza/corridoio esce dal Frustum della telecamera, alterazione della geometria invisibile generando strutture ripetitive per disorientare il giocatore durante il backtracking.</li>
+<li><strong>Distorsione del Mixer Audio:</strong> Monitoraggio continuo della distanza float tra giocatore ed Entità Weirdcore. Sotto i 5 metri, esecuzione in tempo reale di:<ol>
+<li>Inversione della traccia della colonna sonora (<em>playback reverse</em>).</li>
+<li>Incremento del parametro di riverbero d'ambiente (<code>Hall Reverb Wet Mix</code>) fino a un valore massimo di <code>0.85</code> (simulazione isolamento acustico).</li>
+</ol>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../stylesheets/torcia.js"></script>
+      
+        <script src="../stylesheets/mermaid.js"></script>
+      
+    
+  </body>
+</html>

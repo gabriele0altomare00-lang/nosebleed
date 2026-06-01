@@ -1,0 +1,228 @@
+/* IMPORTAZIONE DEL FONT GOOGLE */
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+
+/* CONFIGURAZIONE VARIABILI HORROR */
+:root {
+  --duration: 2.5s;
+  --color-blood: #8a0303;
+  --color-blood-light: #cc1212;
+  --color-dark-grey: #1a1a1a;
+}
+
+/* =======================================================
+   1. RESET STRUTTURA GENERALE E FONT GLOBALE CREEPSTER
+   ======================================================= */
+html, body, .md-container, .md-header, .md-sidebar, .md-footer, .md-main {
+    background-color: #000000 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Forzatura del font Creepster su qualsiasi elemento testuale di MkDocs */
+body, .md-typeset, p, li, table, pre, code, span, a {
+    font-family: 'Creepster', cursive, sans-serif !important;
+}
+
+/* Menu laterali: grigio cenere con hover rosso sangue */
+.md-nav__link, .md-nav__title, .md-ellipsis, .md-nav__item {
+    color: #888888 !important;
+    font-family: 'Creepster', cursive, sans-serif !important;
+}
+.md-nav__link:hover {
+    color: var(--color-blood-light) !important;
+    text-shadow: 0 0 6px rgba(204, 18, 18, 0.6);
+}
+
+/* Testo base più piccolo e proporzionato */
+.md-content p, .md-content li {
+    color: #b0b0b0 !important; /* Grigio leggermente più morbido per staccare dai titoli */
+    font-size: 1.05rem !important; /* Ridotto da 1.2rem per una migliore leggibilità */
+    line-height: 1.6;
+}
+
+/* =======================================================
+   2. CONFIGURAZIONE TITOLI & EFFETTO HORROR SU H1
+   ======================================================= */
+.md-content h1, .md-content h2, .md-content h3, .md-content h4 {
+  font-family: 'Creepster', cursive, sans-serif !important;
+  font-weight: normal !important;
+  letter-spacing: 2px;
+  position: relative;
+  margin-top: 3rem !important;
+  margin-bottom: 2rem !important; 
+  display: block;
+  width: 100%;
+}
+
+/* TITOLO PRINCIPALE H1: EFFETTO SANGUE PULSANTE + GLITCH DISTORTO */
+.md-content h1 { 
+  font-size: 3.675rem !important; 
+  text-align: center; 
+  
+  /* Sfumatura interna bagnata dal nero al rosso sangue */
+  background: linear-gradient(180deg, #1a0000 0%, var(--color-blood-light) 70%, #500000 100%);
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  
+  /* Animazioni combinate: distorsione horror + pulsazione dell'aura maledetta */
+  animation: 
+    horrorGlitch 4s infinite steps(2), 
+    bloodGlow 3s infinite ease-in-out;
+  
+  /* Fallback ombra per distaccarsi dallo sfondo nero */
+  filter: drop-shadow(0px 4px 8px rgba(138, 3, 3, 0.5));
+}
+
+/* SOTTOTITOLI H2, H3, H4 (Gocce rimosse, mantengono colore e allineamento) */
+.md-content h2 { color: var(--color-blood-light) !important; font-size: 2.6rem !important; text-align: left; }
+.md-content h3 { color: var(--color-blood-light) !important; font-size: 2rem !important;   text-align: left; }
+.md-content h4 { color: var(--color-blood-light) !important; font-size: 1.5rem !important;  text-align: left; }
+
+
+/* =======================================================
+   3. ANIMAZIONI HORROR PER IL TITOLO PRINCIPALE H1
+   ======================================================= */
+
+/* Micro-distorsioni e tremolii improvvisi sui vettori del font */
+@keyframes horrorGlitch {
+  0%, 92%, 100% {
+    transform: skew(0deg) scale(1);
+  }
+  93% {
+    transform: skew(3deg) scale(1.02);
+  }
+  94% {
+    transform: skew(-2deg) scale(0.98);
+  }
+  95% {
+    transform: translateX(2px) skew(0deg);
+  }
+  96% {
+    transform: translateX(-2px);
+  }
+}
+
+/* Aura di sangue retroilluminata che pulsa come un battito cardiaco */
+@keyframes bloodGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(204, 18, 18, 0.4)) contrast(1.2);
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(138, 3, 3, 0.9)) contrast(1.5) saturate(1.3);
+  }
+}
+
+
+/* =======================================================
+   4. OTTIMIZZAZIONE MASSIMA DELLE TABELLE
+   ======================================================= */
+.md-typeset table:not([class]) {
+    display: table;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background-color: #080808 !important; /* Sfondo scuro ma distinto dal total black */
+    border: 2px solid var(--color-blood) !important; /* Bordo esterno rosso sangue ben visibile */
+    margin: 2rem 0 !important;
+    box-shadow: 0 0 15px rgba(138, 3, 3, 0.2);
+}
+
+/* Intestazione della tabella (Header) */
+.md-typeset table:not([class]) th {
+    background-color: #150000 !important; /* Rosso scurissimo spettrale */
+    color: var(--color-blood-light) !important; /* Testo rosso acceso */
+    font-size: 1.15rem !important;
+    font-weight: normal;
+    padding: 12px 16px !important;
+    border-bottom: 3px solid var(--color-blood) !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Celle del corpo (Body Cells) */
+.md-typeset table:not([class]) td {
+    padding: 12px 16px !important;
+    font-size: 0.95rem !important; /* Leggermente più piccolo del testo base per compattezza */
+    color: #e0e0e0 !important;
+    border-bottom: 1px solid #222222 !important; /* Divisioni interne sottili */
+    border-right: 1px solid #222222 !important;
+}
+
+/* Righe alternate (Zebra striping) per aumentare la visibilità */
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+    background-color: #101010 !important;
+}
+
+/* Effetto evidenziazione al passaggio del mouse sulla riga */
+.md-typeset table:not([class]) tbody tr:hover {
+    background-color: #1a0303 !important; /* Bagliore di sangue sulla riga evidenziata */
+    transition: background-color 0.2s ease;
+}
+
+
+/* =======================================================
+   5. EFFETTO TORCIA (FLASHLIGHT CURSOR) E PULSANTE
+   ======================================================= */
+:root {
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
+}
+
+/* Applica il buio SOLO se il body ha la classe 'torcia-attiva' */
+body.torcia-attiva::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 800vw;
+  height: 800vh;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(
+    circle 700px at var(--cursor-x) var(--cursor-y), 
+    rgba(0, 0, 0, 0) 0%,         
+    rgba(0, 0, 0, 0.5) 40%,      
+    rgba(0, 0, 0, 0.95) 80%,     
+    rgba(0, 0, 0, 0.98) 100%     
+  );
+}
+
+/* Stile del pulsante interruttore */
+#btn-torcia {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  background-color: #111;
+  color: var(--color-blood-light);
+  border: 2px solid var(--color-blood);
+  padding: 10px 20px;
+  font-family: 'Creepster', cursive, sans-serif !important;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(204, 18, 18, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Effetto quando passi sopra il pulsante col mouse */
+#btn-torcia:hover {
+  background-color: var(--color-blood);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+  transform: scale(1.05);
+}
+
+/* =======================================================
+   X. SEZIONE SEGRETI: VISIBILI SOLO CON TORCIA ATTIVA
+   ======================================================= */
+.segreto-torcia {
+    opacity: 0;
+    pointer-events: none; /* Impedisce di selezionare il testo invisibile al passaggio del mouse */
+    transition: opacity 0.1s ease-in-out;
+}
+
+/* Quando il body ha la classe .torcia-attiva, mostra il contenuto */
+body.torcia-attiva .segreto-torcia {
+    opacity: 1;
+    pointer-events: auto;
+}
